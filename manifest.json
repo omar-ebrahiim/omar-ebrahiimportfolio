@@ -1,0 +1,17 @@
+{
+  "name": "Omar Ebrahim | UI/UX Designer",
+  "short_name": "Omar Ebrahim",
+  "description": "UI/UX Designer & Front-End Developer portfolio — Omar Ebrahim",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6c5ce7",
+  "icons": [
+    {
+      "src": "assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
