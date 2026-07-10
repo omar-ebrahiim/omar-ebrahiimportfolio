@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Hero — signature element: an animated "user-flow" node path in the
+   background, a nod to the UX flows/journey maps Omar actually designs.
+   ========================================================================== */
+.hero{
+  position:relative;
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  padding-top: var(--header-h);
+  overflow:hidden;
+  background: var(--color-bg);
+}
+
+.hero-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+.hero-bg svg{ width:100%; height:100%; }
+.flow-path{
+  fill:none;
+  stroke: url(#flowGradient);
+  stroke-width: 1.6;
+  stroke-dasharray: 8 10;
+  opacity:.55;
+  animation: dashFlow 26s linear infinite;
+}
+@keyframes dashFlow{ to{ stroke-dashoffset: -600; } }
+
+.flow-node{
+  fill: #fff;
+  stroke: var(--color-purple);
+  stroke-width: 1.4;
+  animation: nodePulse 4.5s var(--ease-out) infinite;
+}
+.flow-node.n2{ animation-delay: .6s; stroke: var(--color-blue); }
+.flow-node.n3{ animation-delay: 1.2s; }
+.flow-node.n4{ animation-delay: 1.8s; stroke: var(--color-blue); }
+.flow-node.n5{ animation-delay: 2.4s; }
+@keyframes nodePulse{
+  0%,100%{ r:5; }
+  50%{ r:7; }
+}
+
+.blob{
+  position:absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity:.35;
+  animation: floatBlob 12s var(--ease-out) infinite;
+}
+.blob-1{ width:380px; height:380px; background: var(--color-purple); top:-80px; right:-60px; }
+.blob-2{ width:300px; height:300px; background: var(--color-blue); bottom:-60px; left:-80px; animation-delay:2s; }
+@keyframes floatBlob{
+  0%,100%{ transform: translate(0,0) scale(1); }
+  50%{ transform: translate(20px,-30px) scale(1.08); }
+}
+
+.hero .container{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: var(--space-xl);
+  align-items:center;
+}
+
+.hero-name{ font-size: 1.1rem; font-weight:600; color: var(--color-purple); margin-bottom:.35rem; letter-spacing: .02em; }
+.hero h1{ font-size: var(--fs-h1); }
+.hero-role{
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-family: var(--font-mono);
+  font-size: .95rem; color: var(--color-ink-soft);
+  margin-bottom: var(--space-md);
+}
+.hero-role .dot{ width:8px; height:8px; border-radius:50%; background:#20c976; display:inline-block; }
+
+.hero-lede{ font-size: 1.15rem; max-width: 540px; color: var(--color-ink-soft); }
+
+.hero-meta{ display:flex; gap: 1.4rem; margin: var(--space-md) 0 var(--space-lg); flex-wrap:wrap; }
+.hero-meta div{ font-size:.85rem; color: var(--color-ink-faint); }
+.hero-meta strong{ display:block; color:var(--color-ink); font-size:.95rem; font-weight:600; }
+
+.hero-actions{ display:flex; gap: 1rem; flex-wrap:wrap; margin-bottom: var(--space-lg); }
+
+.hero-socials{ display:flex; gap:.85rem; }
+.social-icon{
+  width:44px; height:44px;
+  border-radius:12px;
+  border:1px solid var(--color-border);
+  display:flex; align-items:center; justify-content:center;
+  text-decoration:none;
+  color: var(--color-ink-soft);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.social-icon:hover{ color:#fff; background: var(--gradient-accent); border-color:transparent; transform: translateY(-4px); }
+.social-icon svg{ width:19px; height:19px; }
+
+.hero-visual{ position:relative; display:flex; justify-content:center; }
+.hero-photo-frame{
+  position:relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 3/3.6;
+  border-radius: var(--radius-lg);
+  overflow:hidden;
+  box-shadow: var(--shadow-lg);
+  background: var(--gradient-soft);
+}
+.hero-photo-frame img{ width:100%; height:100%; object-fit:cover; }
+.floating-chip{
+  position:absolute;
+  background:#fff;
+  border:1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding:.75rem 1rem;
+  box-shadow: var(--shadow-md);
+  display:flex; align-items:center; gap:.6rem;
+  font-size:.82rem;
+  font-weight:600;
+  animation: chipFloat 5s var(--ease-out) infinite;
+}
+.floating-chip svg{ width:18px; height:18px; color: var(--color-purple); }
+.chip-1{ top: 8%; left:-8%; animation-delay:0s; }
+.chip-2{ bottom: 10%; right:-10%; animation-delay: 1.2s; }
+@keyframes chipFloat{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-10px); }
+}
+
+.scroll-indicator{
+  position:absolute;
+  left:50%; bottom: 28px;
+  transform: translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:.5rem;
+  color: var(--color-ink-faint);
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+.scroll-indicator .line{
+  width:1px; height:34px;
+  background: linear-gradient(var(--color-purple), transparent);
+  animation: scrollLine 1.8s var(--ease-out) infinite;
+}
+@keyframes scrollLine{ 0%{ transform: scaleY(0); transform-origin: top; } 50%{ transform: scaleY(1); transform-origin: top;} 51%{ transform-origin: bottom; } 100%{ transform: scaleY(0); transform-origin: bottom; } }
+
+@media (max-width: 980px){
+  .hero .container{ grid-template-columns: 1fr; text-align:center; }
+  .hero-lede{ margin:0 auto var(--space-sm); }
+  .hero-meta, .hero-actions{ justify-content:center; }
+  .hero-socials{ justify-content:center; }
+  .hero-visual{ order:-1; margin-bottom: var(--space-md); }
+  .floating-chip{ display:none; }
+}

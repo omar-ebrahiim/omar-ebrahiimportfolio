@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Featured Project
+   ========================================================================== */
+.project-feature{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:0;
+  border-radius: var(--radius-lg);
+  overflow:hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+.project-media{
+  position:relative;
+  background: var(--gradient-accent);
+  min-height: 340px;
+  overflow:hidden;
+}
+.project-media img{
+  width:100%; height:100%; object-fit:cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.project-feature:hover .project-media img{ transform: scale(1.05); }
+.project-tag{
+  position:absolute; top:1.25rem; left:1.25rem;
+  background: rgba(255,255,255,.92);
+  color: var(--color-purple);
+  font-family: var(--font-mono);
+  font-size:.72rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  padding:.4rem .8rem;
+  border-radius: var(--radius-pill);
+}
+.project-info{
+  padding: var(--space-lg);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:#fff;
+}
+.project-info .eyebrow{ align-self:flex-start; }
+.project-info h3{ font-size: var(--fs-h3); }
+.project-meta-row{ display:flex; gap:1.5rem; margin: var(--space-sm) 0 var(--space-md); flex-wrap:wrap; }
+.project-meta-row div{ font-size:.82rem; }
+.project-meta-row strong{ display:block; font-size:.92rem; color:var(--color-ink); }
+.responsibility-list{ display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom: var(--space-md); }
+.responsibility-list span{
+  font-size:.78rem;
+  padding:.35rem .75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-soft);
+  border:1px solid var(--color-border);
+  color: var(--color-ink-soft);
+}
+.project-actions{ display:flex; gap:.85rem; flex-wrap:wrap; }
+
+@media (max-width: 860px){
+  .project-feature{ grid-template-columns: 1fr; }
+  .project-media{ min-height: 260px; }
+}
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+.contact-wrap{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items:stretch;
+}
+.contact-intro h2{ font-size: var(--fs-h2); }
+.contact-card{
+  padding: var(--space-lg);
+  background: var(--color-bg-soft);
+}
+.contact-row{
+  display:flex; align-items:center; gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+  text-decoration:none;
+  color: var(--color-ink);
+}
+.contact-row:last-child{ border-bottom:none; }
+.contact-row .icon-badge{
+  width:42px; height:42px; flex-shrink:0;
+  border-radius:12px;
+  background:#fff;
+  border:1px solid var(--color-border);
+  display:flex; align-items:center; justify-content:center;
+  color: var(--color-purple);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.contact-row .icon-badge svg{ width:19px; height:19px; }
+.contact-row:hover .icon-badge{ background: var(--gradient-accent); color:#fff; border-color:transparent; }
+.contact-row span{ font-size:.78rem; color: var(--color-ink-faint); display:block; }
+.contact-row strong{ font-size:.98rem; font-weight:600; color: var(--color-ink); }
+
+@media (max-width:860px){
+  .contact-wrap{ grid-template-columns:1fr; }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer{
+  padding: var(--space-lg) 0 var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap: 1.5rem;
+  padding-bottom: var(--space-md);
+}
+.footer-nav{ display:flex; gap:1.5rem; flex-wrap:wrap; list-style:none; }
+.footer-nav a{ text-decoration:none; color: var(--color-ink-soft); font-size:.9rem; }
+.footer-nav a:hover{ color: var(--color-purple); }
+.footer-bottom{
+  display:flex; justify-content:space-between; align-items:center;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  flex-wrap:wrap; gap:1rem;
+  font-size:.82rem;
+  color: var(--color-ink-faint);
+}
+.footer-socials{ display:flex; gap:.75rem; }

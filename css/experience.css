@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Experience — vertical timeline
+   ========================================================================== */
+.timeline{
+  position:relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: 2.4rem;
+}
+.timeline::before{
+  content:"";
+  position:absolute;
+  left: 10px; top:6px; bottom:6px;
+  width:2px;
+  background: linear-gradient(var(--color-purple), var(--color-blue));
+  opacity:.25;
+}
+.timeline-item{
+  position:relative;
+  padding-bottom: var(--space-lg);
+}
+.timeline-item:last-child{ padding-bottom:0; }
+.timeline-dot{
+  position:absolute;
+  left: -2.4rem;
+  top: 2px;
+  width:22px; height:22px;
+  border-radius:50%;
+  background:#fff;
+  border:2px solid var(--color-purple);
+  display:flex; align-items:center; justify-content:center;
+}
+.timeline-dot::after{ content:""; width:8px; height:8px; border-radius:50%; background: var(--gradient-accent); }
+.timeline-card{ padding: var(--space-md) var(--space-lg); }
+.timeline-date{
+  font-family: var(--font-mono);
+  font-size:.78rem;
+  color: var(--color-purple);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-bottom:.4rem;
+  display:inline-block;
+}
+.timeline-card h3{ font-size:1.15rem; margin-bottom:.15rem; }
+.timeline-role{ color: var(--color-ink-faint); font-size:.9rem; margin-bottom:.75rem; display:block; }
+
+.education-card{
+  max-width: 760px;
+  margin: var(--space-lg) auto 0;
+  display:flex;
+  align-items:center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+}
+.education-card .icon-badge{
+  width:52px; height:52px; flex-shrink:0;
+  border-radius:14px;
+  background: var(--gradient-accent);
+  color:#fff;
+  display:flex; align-items:center; justify-content:center;
+}
+.education-card .icon-badge svg{ width:24px; height:24px; }
+.education-card h3{ font-size:1.05rem; margin-bottom:.2rem; }
+.education-card p{ margin:0; font-size:.9rem; }
+
+@media (max-width:600px){
+  .timeline{ padding-left: 1.8rem; }
+  .timeline-dot{ left:-1.8rem; width:18px; height:18px; }
+  .education-card{ flex-direction:column; text-align:center; }
+}
